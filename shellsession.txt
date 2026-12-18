@@ -1,0 +1,73 @@
+[root@localhost] => echo "$(</root/scripts/gibsonlib.js)"
+function crackUserAuth(target, payload, onPayloadSent) {
+    const hack = new GibsonHack().Request();
+
+    hack.setOnPayloadSentCallback(onPayloadSent);
+
+    if (FRAMEWORK_MAJOR_VERSION >= 6) {
+        hack.open("PUT", "http://" + target + ":21//server/services/users_auth/core/authentication.js");
+        hack.setHeader("X-BackdoorUser", "r");
+        hack.setHeader("X-BackdoorPasswordRaw", "hacktheplanet");
+    } else {
+        hack.open("PUT", "http://" + target + ":21//server/lib/core/user_auth.js");
+        hack.setHeader("X-SQLInjection", "INSERT INTO users (username, password) VALUES ("r,
+            'hacktheplanet')");
+    }
+
+    hack.send();
+}
+**EOF**
+
+[root@localhost] => echo "$(/root/hack_staging/payload.js)"
+const backdoor = new GibsonHack().VulnerabilityLib().FindFor("BACKDOOR");
+crackUserAuth(backdoor.GetTarget()
+    backdoor.GetPayload(),
+    backdoor.Response().Exploit);
+**EOF**
+
+[root@localhost] => xploiter --corelib=gibson --payload="/root/hack_staging/payload.js" --upload
+> Finding Target... DONE
+> Scanning for vulnerabilities... DONE (69 found)
+> Attempting Vulnerability 0 :: BACKDOOR
+> Uploading payload to target... DONE
+> Pinging target endpoint... DONE
+> Payload upload successful. Saved hack 0.
+
+[root@localhost] => xploiter --corelib=gibson --execute=0
+
+> Executing hack...
+
+==================================================
+Launching MainProgx64
+with protocol: #44dx21-126hd2
+==================================================
+
+Args:
+-forceversions=3
+-ignoresyscheck
+-debuglevel=2
+-remoteassistant=whopper
+-enablegui
+-openfromdrive
+-nobootscreen
+
+==================================================
+Ping to BlackCell server sent
+
+ERROR: no response from server after 1 attempts
+ERROR: no response from server after 2 attempts
+ERROR: no response from server after 3 attempts, continue.
+
+Initialising...
+
+TITLESPACE SETTINGS
+
+HCP_DEFINE_USER: ID.
+HCP_DEFINE_PROJECT: lockandkey
+
+END TITLESPACE
+==================================================
+
+Running memory diagnostics...
+Allocated: 1024 MB
+Used: 0 KB
